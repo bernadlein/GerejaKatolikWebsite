@@ -7,8 +7,8 @@ import {
 } from '~/application/event/getPublishedEvents'
 
 import {
-  staticEventRepository,
-} from '~/infrastructure/event/staticEventRepository'
+  publicEventRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentEvent,
@@ -25,7 +25,7 @@ export function useParishEvents() {
 
     () =>
       getPublishedEvents(
-        staticEventRepository,
+        publicEventRepository,
       ),
   )
 

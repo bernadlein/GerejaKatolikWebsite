@@ -3,8 +3,8 @@ import {
 } from '~/application/community/getPublishedCommunities'
 
 import {
-  staticCommunityRepository,
-} from '~/infrastructure/community/staticCommunityRepository'
+  publicCommunityRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentCommunity,
@@ -21,7 +21,7 @@ export function useCommunities() {
 
     () =>
       getPublishedCommunities(
-        staticCommunityRepository,
+        publicCommunityRepository,
       ),
   )
 

@@ -61,6 +61,7 @@ defineProps<{
       </div>
     </div>
 
+    <p v-if="schedule.replacesRegular" class="relative mt-3 text-sm font-medium text-church-700">Menggantikan jadwal rutin pada tanggal ini.</p>
     <!-- Time -->
     <div
       class="relative mt-9 flex flex-wrap gap-3"

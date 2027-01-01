@@ -3,8 +3,8 @@ import {
 } from '~/application/sacrament/getSacramentServices'
 
 import {
-  staticSacramentRepository,
-} from '~/infrastructure/sacrament/staticSacramentRepository'
+  publicSacramentRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentSacrament,
@@ -21,7 +21,7 @@ export function useSacraments() {
 
     () =>
       getSacramentServices(
-        staticSacramentRepository,
+        publicSacramentRepository,
       ),
   )
 

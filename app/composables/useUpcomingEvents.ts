@@ -7,8 +7,8 @@ import {
 } from '~/application/event/getUpcomingEvents'
 
 import {
-  staticEventRepository,
-} from '~/infrastructure/event/staticEventRepository'
+  publicEventRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentEvent,
@@ -32,7 +32,7 @@ export function useUpcomingEvents(
 
     () =>
       getUpcomingEvents(
-        staticEventRepository,
+        publicEventRepository,
         new Date(),
         limit,
       ),

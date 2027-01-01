@@ -9,6 +9,7 @@ export interface LiturgicalCelebration {
   title: string
   color: LiturgicalColor
   readings?: ReadingReference[]
+  reflection?: string
 }
 export interface LiturgicalDay {
   date: string

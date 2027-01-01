@@ -25,6 +25,10 @@ defineProps<{ day: LiturgicalDayView; compact?: boolean }>()
         <p v-else class="mt-2 text-sm leading-relaxed text-stone-600">Bacaan untuk tanggal ini belum tersimpan. Buka kalender rujukan untuk melihat perayaan, warna, dan bacaan harian.</p>
         <NuxtLink :to="day.sourceUrl" external target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex rounded-xl border border-church-200 px-4 py-2.5 text-sm font-semibold text-church-800 hover:bg-church-50">Buka rujukan bacaan ↗</NuxtLink>
       </div>
+      <section v-if="day.celebration?.reflection" class="mt-5 border-t border-church-100 pt-5">
+        <h3 class="text-lg font-bold text-church-900">Renungan</h3>
+        <p class="mt-2 whitespace-pre-line text-sm leading-7 text-stone-700">{{ day.celebration.reflection }}</p>
+      </section>
       <NuxtLink v-if="compact" to="/liturgi" class="mt-4 block text-sm font-semibold text-church-700 hover:underline">Lihat kalender lengkap →</NuxtLink>
     </div>
   </article>

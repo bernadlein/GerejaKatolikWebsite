@@ -3,8 +3,8 @@ import {
 } from '~/application/mass/announcement/getActiveAnnouncements'
 
 import {
-  staticAnnouncementRepository,
-} from '~/infrastructure/mass/announcement/staticAnnouncementRepository'
+  publicAnnouncementRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 export function useAnnouncements(
   limit = 3,
@@ -17,7 +17,7 @@ export function useAnnouncements(
     `announcements-${limit}`,
     () =>
       getActiveAnnouncements(
-        staticAnnouncementRepository,
+        publicAnnouncementRepository,
         new Date(),
         limit,
       ),

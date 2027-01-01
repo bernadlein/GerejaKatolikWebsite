@@ -3,8 +3,8 @@ import {
 } from '~/application/community/getFeaturedCommunities'
 
 import {
-  staticCommunityRepository,
-} from '~/infrastructure/community/staticCommunityRepository'
+  publicCommunityRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentCommunity,
@@ -22,7 +22,7 @@ export function useFeaturedCommunities(
 
     () =>
       getFeaturedCommunities(
-        staticCommunityRepository,
+        publicCommunityRepository,
         limit,
       ),
   )

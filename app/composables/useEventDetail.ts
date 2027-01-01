@@ -7,8 +7,8 @@ import {
 } from '~/application/event/getEventBySlug'
 
 import {
-  staticEventRepository,
-} from '~/infrastructure/event/staticEventRepository'
+  publicEventRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentEvent,
@@ -26,7 +26,7 @@ export function useEventDetail(
 
     () =>
       getEventBySlug(
-        staticEventRepository,
+        publicEventRepository,
         slug,
       ),
   )

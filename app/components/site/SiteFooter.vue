@@ -93,6 +93,7 @@ import { parishConfig } from '~/config/parish'
       <div
         class="mx-auto max-w-7xl px-5 py-5 text-center text-xs text-stone-500 lg:px-8"
       >
+        <NuxtLink to="/admin" class="mb-2 block text-church-700 hover:underline">Akses petugas</NuxtLink>
         © {{ new Date().getFullYear() }}
         {{ parishConfig.churchName }}
       </div>

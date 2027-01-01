@@ -7,8 +7,8 @@ import {
 } from '~/application/bulletin/filterBulletins'
 
 import {
-  staticBulletinRepository,
-} from '~/infrastructure/bulletin/staticBulletinRepository'
+  publicBulletinRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentBulletin,
@@ -32,7 +32,7 @@ export function useBulletins(
     'bulletins',
     () =>
       getLatestBulletins(
-        staticBulletinRepository,
+        publicBulletinRepository,
         1000,
       ),
   )

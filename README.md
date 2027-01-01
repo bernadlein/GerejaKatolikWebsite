@@ -28,3 +28,7 @@ Push repository ke GitHub lalu import repository tersebut ke Vercel. Vercel akan
 ## Product roadmap
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for priorities and data requirements.
+
+## Admin / Supabase CMS
+
+Open `/admin`. For setup, database migrations, initial administrator and Vercel environment variables see [docs/CMS_SETUP.md](docs/CMS_SETUP.md). The public site remains available without Supabase configuration, while admin stays locked until configuration is present.

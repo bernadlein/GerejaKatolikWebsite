@@ -1,4 +1,4 @@
 import type { ParishProfile } from './types'
 export interface ParishRepository {
-  getProfile(): Promise<ParishProfile>
+  getProfile(): Promise<ParishProfile | null>
 }

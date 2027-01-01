@@ -10,6 +10,8 @@ export type MassDay =
 export interface WeeklyMassSchedule {
   id: string
   days: MassDay[]
+  date?: string
+  replacesRegular?: boolean
   time: string
   label: string
   location: string

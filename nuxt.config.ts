@@ -26,6 +26,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteName: 'Paroki St. Yosafat',
+      supabaseUrl: '',
+      supabaseKey: '',
     },
   },
 })

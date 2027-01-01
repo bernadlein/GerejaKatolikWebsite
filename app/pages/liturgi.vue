@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { colorStyles } from '~/presenters/liturgy/presentLiturgy'
 import { MIN_YEAR, MAX_YEAR } from '#shared/domain/liturgy/date'
-const { today, selected, day, month, canPrev, canNext, select, previous, next, reset } = useLiturgicalCalendar()
+const { error, status, today, selected, day, month, canPrev, canNext, select, previous, next, reset } = useLiturgicalCalendar()
 definePageMeta({ alias: ['/bacaan-harian', '/kalender-liturgi'] })
 useSeoMeta({ title: 'Kalender Liturgi & Bacaan Harian', description: 'Kalender liturgi Katolik, masa liturgi, warna perayaan dan rujukan bacaan harian Paroki St. Yosafat Surabaya.' })
 </script>
@@ -19,6 +19,8 @@ useSeoMeta({ title: 'Kalender Liturgi & Bacaan Harian', description: 'Kalender l
         <label for="liturgical-date" class="text-sm font-semibold text-stone-700">Pilih tanggal</label>
         <input id="liturgical-date" type="date" :value="selected" :min="MIN_YEAR + '-01-01'" :max="MAX_YEAR + '-12-31'" class="rounded-xl border border-church-200 bg-white px-4 py-2.5 text-sm" @change="select(($event.target as HTMLInputElement).value)">
       </div>
+      <p v-if="error" class="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Rujukan CMS belum dapat dimuat. Kalender dasar masih tersedia.</p>
+      <p v-else-if="status==='pending'" class="mb-4 text-sm text-stone-500" role="status">Memuat rujukan bacaan...</p>
       <div class="grid items-start gap-5 lg:grid-cols-[1.35fr_1fr]">
         <LiturgicalMonthGrid :month="month" :selected="selected" :today="today" :can-prev="canPrev" :can-next="canNext" @select="select" @previous="previous" @next="next" @reset="reset" />
         <div class="space-y-5">

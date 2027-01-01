@@ -7,8 +7,8 @@ import {
 } from '~/application/sacrament/getSacramentBySlug'
 
 import {
-  staticSacramentRepository,
-} from '~/infrastructure/sacrament/staticSacramentRepository'
+  publicSacramentRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentSacrament,
@@ -27,7 +27,7 @@ export function useSacramentDetail(
 
     () =>
       getSacramentBySlug(
-        staticSacramentRepository,
+        publicSacramentRepository,
         slug,
       ),
   )

@@ -39,3 +39,6 @@ Each module should repeat the same separation: domain contract, use-case, infras
 - `app/pages/liturgi.vue`: composition, SEO, date input.
 
 The computed calendar is a seasonal/principal-feast overview, not a full authoritative Ordo. Preserve the distinction between season color and verified celebration color. Missing references must link to the source and not be fabricated. See `docs/ROADMAP.md` and `npm test`.
+
+## CMS & Supabase
+The admin module extends the repository boundary rather than putting database calls in Vue components. Shared domain schemas validate payloads; a server application use case derives immutable keys and orchestrates mutations. Admin APIs authenticate each request with Supabase Auth, check staff role, and use the user's JWT (no service-role credentials). Postgres RLS remains the authoritative access boundary. Optimistic version checks avoid overwriting concurrent edits. Public adapters read published records only; static data is used exclusively in intentionally unconfigured mode, except computed seasonal liturgy. The reusable form renderer uses module metadata; adding a module requires schema, migration, metadata, and a public adapter. See `docs/CMS_SETUP.md`.

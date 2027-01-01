@@ -3,8 +3,8 @@ import {
 } from '~/application/parish/getParishProfile'
 
 import {
-  staticParishRepository,
-} from '~/infrastructure/parish/staticParishRepository'
+  publicParishRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentParishProfile,
@@ -20,7 +20,7 @@ export function useParishProfile() {
     'parish-profile',
     () =>
       getParishProfile(
-        staticParishRepository,
+        publicParishRepository,
       ),
   )
 

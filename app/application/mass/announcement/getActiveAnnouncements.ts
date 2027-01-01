@@ -12,6 +12,7 @@ export async function getActiveAnnouncements(
 
   return announcements
     .filter((announcement) => {
+      if (new Date(announcement.publishedAt).getTime() > now.getTime()) return false
       if (!announcement.expiresAt) {
         return true
       }

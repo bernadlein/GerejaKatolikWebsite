@@ -3,8 +3,8 @@ import {
 } from '~/application/mass/getUpcomingMasses'
 
 import {
-  staticMassRepository,
-} from '~/infrastructure/mass/staticMassRepository'
+  publicMassRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentMass,
@@ -26,7 +26,7 @@ export function useMassSchedule(
     `upcoming-masses-${limit}`,
     () =>
       getUpcomingMasses(
-        staticMassRepository,
+        publicMassRepository,
         new Date(),
         parishConfig.timezone,
         limit,

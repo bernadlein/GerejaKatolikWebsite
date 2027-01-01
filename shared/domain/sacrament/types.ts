@@ -4,6 +4,8 @@ export type SacramentSlug =
   | 'krisma'
   | 'perkawinan'
   | 'pengurapan-orang-sakit'
+  | 'rekonsiliasi'
+  | 'tahbisan'
 
 export type SacramentIcon =
   | 'baptism'
@@ -11,6 +13,8 @@ export type SacramentIcon =
   | 'confirmation'
   | 'marriage'
   | 'anointing'
+  | 'reconciliation'
+  | 'orders'
 
 export interface SacramentProcessStep {
   id: string

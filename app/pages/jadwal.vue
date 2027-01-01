@@ -10,33 +10,11 @@ useSeoMeta({
 
 const {
   schedules,
+  specialSchedules,
   status,
   error,
 } = useWeeklyMassSchedule()
 
-const weekdaySchedule = computed(
-  () =>
-    schedules.value.find(
-      item =>
-        item.variant === 'weekday',
-    ),
-)
-
-const saturdaySchedules = computed(
-  () =>
-    schedules.value.filter(
-      item =>
-        item.variant === 'saturday',
-    ),
-)
-
-const sundaySchedule = computed(
-  () =>
-    schedules.value.find(
-      item =>
-        item.variant === 'sunday',
-    ),
-)
 </script>
 
 <template>
@@ -143,98 +121,16 @@ const sundaySchedule = computed(
           </p>
         </div>
 
-        <!-- Weekday -->
-        <div
-          v-if="weekdaySchedule"
-          class="mb-5"
-        >
-          <MassScheduleCard
-            :schedule="weekdaySchedule"
-          />
+        <div v-if="schedules.length" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <MassScheduleCard v-for="schedule in schedules" :key="schedule.id" :schedule="schedule"/>
         </div>
-
-        <!-- Saturday -->
-        <div
-          class="grid gap-5 md:grid-cols-2"
-        >
-          <MassScheduleCard
-            v-for="schedule in saturdaySchedules"
-            :key="schedule.id"
-            :schedule="schedule"
-          />
-        </div>
-
-        <!-- Sunday Featured -->
-        <div
-          v-if="sundaySchedule"
-          class="mt-5"
-        >
-          <article
-            class="relative overflow-hidden rounded-[2rem] bg-church-900 p-7 text-white sm:p-9 lg:p-10"
-          >
-            <div
-              class="absolute -right-24 -top-24 size-64 rounded-full border border-white/10"
-            />
-
-            <div
-              class="absolute right-16 top-10 size-40 rounded-full border border-white/10"
-            />
-
-            <div
-              class="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"
-            >
-              <div>
-                <div
-                  class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"
-                >
-                  <span
-                    class="size-1.5 rounded-full bg-gold-500"
-                  />
-
-                  <p
-                    class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-500"
-                  >
-                    {{ sundaySchedule.dayLabel }}
-                  </p>
-                </div>
-
-                <h3
-                  class="mt-5 font-display text-3xl font-bold sm:text-4xl"
-                >
-                  {{ sundaySchedule.label }}
-                </h3>
-
-                <p
-                  class="mt-3 text-sm text-white/50"
-                >
-                  {{ sundaySchedule.location }}
-                </p>
-              </div>
-
-              <div
-                class="flex flex-wrap gap-3"
-              >
-                <div
-                  v-for="time in sundaySchedule.times"
-                  :key="time"
-                  class="min-w-[135px] rounded-2xl border border-white/10 bg-white/10 px-6 py-5 backdrop-blur"
-                >
-                  <p
-                    class="font-display text-4xl font-bold"
-                  >
-                    {{ time }}
-                  </p>
-
-                  <p
-                    class="mt-1 text-xs font-bold tracking-[0.15em] text-gold-500"
-                  >
-                    WIB
-                  </p>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
+        <p v-else class="rounded-xl bg-white p-6 text-sm text-stone-600">Jadwal rutin belum tersedia.</p>
+        <section v-if="specialSchedules.length" class="mt-10">
+          <h2 class="mb-4 font-display text-3xl font-bold text-church-900">Jadwal Misa khusus</h2>
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <MassScheduleCard v-for="schedule in specialSchedules" :key="schedule.id" :schedule="schedule"/>
+          </div>
+        </section>
 
         <!-- Address -->
         <div

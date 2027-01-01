@@ -34,3 +34,18 @@ h1, h2, h3, .font-display {
   background: #6f1d2b;
   color: white;
 }
+
+/* Admin primitive: consistently accessible fields, independent of form logic. */
+.cms-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d6d3d1;
+  border-radius: .65rem;
+  background: white;
+  padding: .65rem .8rem;
+  color: #292524;
+  font-size: .875rem;
+}
+.cms-input:focus-visible { outline: 2px solid #6f1d2b; outline-offset: 2px; }
+.cms-input:disabled, .cms-input[readonly] { background: #f5f5f4; color: #57534e; }

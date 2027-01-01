@@ -11,6 +11,7 @@ export const mainNavigation: NavigationItem[] = [
   { label: 'Kegiatan', to: '/kegiatan' },
   { label: 'Komunitas', to: '/komunitas'},
   { label: 'Sakramen', to: '/sakramen' },
+  { label: 'Galeri', to: '/galeri' },
   { label: 'Tentang', to: '/tentang' },
   { label: 'Kontak', to: '/kontak' },
 ]

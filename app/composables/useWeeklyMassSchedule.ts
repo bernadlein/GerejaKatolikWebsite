@@ -1,13 +1,16 @@
+import {todayInTimezone} from '#shared/domain/liturgy/date'
+import {parishConfig} from '~/config/parish'
 import {
   getWeeklyMassSchedule,
 } from '~/application/mass/getWeeklyMassSchedule'
 
 import {
-  staticMassRepository,
-} from '~/infrastructure/mass/staticMassRepository'
+  publicMassRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentWeeklyMassSchedule,
+  presentSpecialMassSchedule,
 } from '~/presenters/mass/presentWeeklyMassSchedule'
 
 export function useWeeklyMassSchedule() {
@@ -20,7 +23,7 @@ export function useWeeklyMassSchedule() {
     'weekly-mass-schedule',
     () =>
       getWeeklyMassSchedule(
-        staticMassRepository,
+        publicMassRepository,
       ),
   )
 
@@ -31,7 +34,10 @@ export function useWeeklyMassSchedule() {
       ),
   )
 
+  const today = useState('mass-schedule-today',()=>todayInTimezone(parishConfig.timezone))
+  const specialSchedules = computed(()=>presentSpecialMassSchedule(data.value??[],today.value))
   return {
+    specialSchedules,
     schedules,
     status,
     error,

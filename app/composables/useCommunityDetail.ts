@@ -3,8 +3,8 @@ import {
 } from '~/application/community/getCommunityBySlug'
 
 import {
-  staticCommunityRepository,
-} from '~/infrastructure/community/staticCommunityRepository'
+  publicCommunityRepository,
+} from '~/infrastructure/cms/publicRepositories'
 
 import {
   presentCommunity,
@@ -22,7 +22,7 @@ export function useCommunityDetail(
 
     () =>
       getCommunityBySlug(
-        staticCommunityRepository,
+        publicCommunityRepository,
         slug,
       ),
   )
