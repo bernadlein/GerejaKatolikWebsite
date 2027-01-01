@@ -15,12 +15,14 @@ useSeoMeta({
 
     <QuickLinksSection />
 
+    <DailyLiturgySection />
+
     <UpcomingMassesSection />
 
     <ParishUpdatesSection />
 
     <UpcomingEventsSection />
 
-     <FeaturedCommunitiesSection />
+    <FeaturedCommunitiesSection />
   </div>
 </template>

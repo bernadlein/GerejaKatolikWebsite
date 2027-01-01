@@ -6,6 +6,7 @@ export interface NavigationItem {
 export const mainNavigation: NavigationItem[] = [
   { label: 'Beranda', to: '/' },
   { label: 'Jadwal', to: '/jadwal' },
+  { label: 'Liturgi', to: '/liturgi' },
   { label: 'Warta', to: '/warta' },
   { label: 'Kegiatan', to: '/kegiatan' },
   { label: 'Komunitas', to: '/komunitas'},

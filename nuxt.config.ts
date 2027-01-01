@@ -13,11 +13,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'id' },
-      titleTemplate: '%s | Paroki Santo Yosef',
+      titleTemplate: '%s | Paroki St. Yosafat',
       meta: [
         {
           name: 'description',
-          content: 'Website resmi Paroki Santo Yosef: jadwal misa, warta, sakramen, kegiatan, dan informasi pelayanan umat.',
+          content: 'Website resmi Paroki St. Yosafat: jadwal misa, warta, sakramen, kegiatan, dan informasi pelayanan umat.',
         },
       ],
     },
@@ -25,7 +25,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteName: 'Paroki Santo Yosef',
+      siteName: 'Paroki St. Yosafat',
     },
   },
 })

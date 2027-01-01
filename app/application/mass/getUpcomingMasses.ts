@@ -92,6 +92,10 @@ function createOccurrence(
       .split(':')
       .map(Number)
 
+  if (hour === undefined || minute === undefined || !Number.isInteger(hour) || !Number.isInteger(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+    throw new Error('Invalid mass schedule time: ' + schedule.time)
+  }
+
   let localDate = addDays(
     nowParts.year,
     nowParts.month,

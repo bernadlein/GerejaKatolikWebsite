@@ -1,10 +1,10 @@
 import type {
   AnnouncementRepository,
-} from '#shared/domain/announcement/AnnouncementRepository'
+} from '#shared/domain/mass/announcement/AnnouncementRepository'
 
 import type {
   Announcement,
-} from '#shared/domain/announcement/types'
+} from '#shared/domain/mass/announcement/types'
 
 const announcements: Announcement[] = [
   {

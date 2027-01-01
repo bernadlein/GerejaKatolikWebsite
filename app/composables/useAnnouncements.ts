@@ -1,10 +1,10 @@
 import {
   getActiveAnnouncements,
-} from '~/application/announcement/getActiveAnnouncements'
+} from '~/application/mass/announcement/getActiveAnnouncements'
 
 import {
   staticAnnouncementRepository,
-} from '~/infrastructure/announcement/staticAnnouncementRepository'
+} from '~/infrastructure/mass/announcement/staticAnnouncementRepository'
 
 export function useAnnouncements(
   limit = 3,

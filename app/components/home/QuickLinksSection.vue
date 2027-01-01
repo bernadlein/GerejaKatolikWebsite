@@ -36,13 +36,13 @@ const quickLinks = homePageConfig.quickLinks
 
       <!-- Quick access cards -->
       <div
-        class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4"
+        class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-10 lg:grid-cols-6"
       >
         <NuxtLink
           v-for="item in quickLinks.items"
           :key="item.id"
           :to="item.to"
-          class="group relative overflow-hidden rounded-3xl border border-stone-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-xl hover:shadow-stone-900/5 sm:p-7"
+          class="group relative overflow-hidden rounded-3xl border border-stone-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-xl hover:shadow-stone-900/5 sm:p-5"
         >
           <!-- subtle background decoration -->
           <div
@@ -62,23 +62,23 @@ const quickLinks = homePageConfig.quickLinks
 
             <!-- Content -->
             <h3
-              class="mt-6 font-display text-xl font-bold text-church-900"
+              class="mt-4 font-display text-lg font-bold text-church-900"
             >
               {{ item.title }}
             </h3>
 
             <p
-              class="mt-3 min-h-[72px] text-sm leading-6 text-stone-600"
+              class="mt-2 text-xs sm:text-sm leading-6 text-stone-600"
             >
               {{ item.description }}
             </p>
 
             <!-- CTA -->
             <div
-              class="mt-6 flex items-center text-sm font-semibold text-church-800"
+              class="mt-4 flex items-center text-sm font-semibold text-church-800"
             >
               <span>
-                Selengkapnya
+                Buka
               </span>
 
               <span

@@ -1,6 +1,6 @@
 import type {
   AnnouncementRepository,
-} from '#shared/domain/announcement/AnnouncementRepository'
+} from '#shared/domain/mass/announcement/AnnouncementRepository'
 
 export async function getActiveAnnouncements(
   repository: AnnouncementRepository,

@@ -13,6 +13,7 @@ npm run dev
 
 ```bash
 npm run typecheck
+npm test
 npm run build
 ```
 
@@ -23,3 +24,7 @@ See `ARCHITECTURE.md`.
 ## Deployment
 
 Push repository ke GitHub lalu import repository tersebut ke Vercel. Vercel akan mendeteksi Nuxt secara otomatis.
+
+## Product roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for priorities and data requirements.

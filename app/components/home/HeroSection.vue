@@ -7,7 +7,7 @@ const hero = homePageConfig.hero
 
 <template>
   <section
-    class="relative isolate min-h-[680px] overflow-hidden bg-church-900"
+    class="relative isolate lg:min-h-[510px] overflow-hidden bg-church-900"
   >
     <!-- Background decorative -->
     <div
@@ -28,7 +28,7 @@ const hero = homePageConfig.hero
     />
 
     <div
-      class="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8"
+      class="relative mx-auto grid lg:min-h-[510px] max-w-7xl items-center gap-8 px-5 py-12 lg:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-8"
     >
       <!-- LEFT CONTENT -->
       <div class="max-w-3xl">
@@ -43,7 +43,7 @@ const hero = homePageConfig.hero
         </div>
 
         <h1
-          class="mt-7 max-w-3xl font-display text-5xl font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl"
+          class="mt-7 max-w-3xl font-display text-4xl font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl"
         >
           {{ hero.title }}
         </h1>
@@ -79,7 +79,7 @@ const hero = homePageConfig.hero
 
         <!-- Parish information -->
         <div
-          class="mt-12 grid max-w-2xl gap-6 border-t border-white/15 pt-7 sm:grid-cols-2"
+          class="mt-8 grid max-w-2xl gap-6 border-t border-white/15 pt-7 sm:grid-cols-2"
         >
           <div>
             <p
@@ -103,7 +103,7 @@ const hero = homePageConfig.hero
             </p>
 
             <p class="mt-2 text-sm leading-6 text-white/75">
-              1 November 2025
+              {{ parishConfig.inauguration.displayDate }}
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ const hero = homePageConfig.hero
         class="relative flex items-center justify-center lg:justify-end"
       >
         <div
-          class="relative flex aspect-square w-full max-w-[430px] items-center justify-center"
+          class="relative flex aspect-square w-full max-w-[280px] lg:max-w-[370px] items-center justify-center"
         >
           <!-- Outer circle -->
           <div
@@ -132,7 +132,7 @@ const hero = homePageConfig.hero
 
           <!-- Logo card -->
           <div
-            class="relative flex size-[280px] items-center justify-center rounded-full bg-white p-10 shadow-2xl shadow-black/20 sm:size-[320px]"
+            class="relative flex size-[180px] items-center justify-center rounded-full bg-white p-7 shadow-2xl shadow-black/20 lg:size-[270px]"
           >
             <img
               :src="parishConfig.branding.logo"
