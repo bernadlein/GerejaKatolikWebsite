@@ -6,7 +6,15 @@ export function getAdminClient(url:string,key:string) {
   return client ??= createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'yosafat-cms-auth'}})
 }
 export interface StaffProfile {id:string;email?:string;role:StaffRole}
-export function createAdminApi(client:SupabaseClient) {
+export interface AdminApi {
+  me():Promise<StaffProfile>
+  stats():Promise<ModuleStats[]>
+  list(module:ContentModule,query:{page:number;search:string;status:string}):Promise<ContentPage>
+  save(module:ContentModule,payload:ContentPayload,published:boolean,record?:ContentRecord):Promise<ContentRecord>
+  remove(record:ContentRecord):Promise<unknown>
+  upload(file:File):Promise<string>
+}
+export function createAdminApi(client:SupabaseClient):AdminApi {
   async function headers() {
     const {data:{session},error}=await client.auth.getSession()
     if (error || !session) throw new Error('Sesi berakhir. Silakan masuk kembali.')

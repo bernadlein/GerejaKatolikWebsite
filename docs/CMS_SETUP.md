@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Buka `/admin` dan masuk dengan akun petugas. Jika variabel belum diisi, dashboard menampilkan notifikasi konfigurasi; situs publik masih memakai data awal yang ada. Setelah variabel terisi situs publik mengambil data yang telah dipublikasikan lewat API, bukan fallback diam-diam jika database gagal.
+Buka `/admin` dan masuk dengan akun petugas. Jika kedua variabel kosong, dashboard membuka ruang kerja lokal; situs publik masih memakai data awal yang ada. Setelah variabel terisi situs publik mengambil data yang telah dipublikasikan lewat API, bukan fallback diam-diam jika database gagal.
 
 ## 4. Deployment Vercel
 - Impor repository `bernadlein/GerejaKatolikWebsite` jika belum terhubung.
@@ -69,3 +69,13 @@ npm run build
 - app/composables: state, search, pagination, validasi, auth.
 - app/components/admin dan layouts/admin: UI reusable.
 - supabase/migrations: schema, RLS, storage, seed.
+
+## Mode lokal (tanpa Supabase)
+
+Jika kedua variabel `NUXT_PUBLIC_SUPABASE_URL` dan `NUXT_PUBLIC_SUPABASE_KEY` kosong, buka `/admin` untuk ruang kerja lokal. Tidak ada autentikasi lokal yang berpura-pura aman. Seluruh sembilan modul memakai antarmuka `AdminApi` yang sama; implementasi IndexedDB ada di `app/infrastructure/cms/localRepository.ts`. Data awal diambil dari konten statis situs sekali saja. Data dan file (JPG/PNG/WebP/PDF hingga 10 MB) tersimpan per origin dan profil browser. Jangan simpan informasi pribadi atau rahasia.
+
+- Data tetap ada setelah reload; tidak tersinkron antar perangkat dan tidak dikirim ke server.
+- Status Terbit berlaku hanya di **Pratinjau website** dalam tab tersebut. Pengunjung tidak melihat perubahan lokal.
+- Menghapus data situs, menggunakan profil lain, atau browser privat dapat menghilangkan akses ke data.
+- Konfigurasi Supabase parsial tidak menyalakan fallback lokal; lengkapi kedua variabel untuk menggunakan autentikasi dan API server.
+- Migrasi data lokal ke Supabase bukan otomatis; media lokal perlu diunggah ke storage dan referensi diganti sebelum impor.

@@ -17,7 +17,14 @@ import { staticSacramentRepository } from '~/infrastructure/sacrament/staticSacr
 import { staticParishRepository } from '~/infrastructure/parish/staticParishRepository'
 import { staticLiturgicalRepository } from '~/infrastructure/liturgy/staticLiturgicalRepository'
 
-export function getPublicContent(module:ContentModule,query?:Record<string,string>) {
+export async function getPublicContent(module:ContentModule,query?:Record<string,string>):Promise<PublicContentResponse> {
+  if (import.meta.client) {
+    const {localPreviewEnabled} = await import('./previewMode')
+    if (localPreviewEnabled()) {
+      const {getLocalRepository} = await import('./localClient')
+      return getLocalRepository().publicContent(module,query)
+    }
+  }
   return $fetch<PublicContentResponse>('/api/content/' + module,{query})
 }
 async function list<T>(module:ContentModule,fallback:()=>Promise<T[]>):Promise<T[]> {

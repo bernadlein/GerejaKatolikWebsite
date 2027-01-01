@@ -23,6 +23,7 @@ const {
 watchEffect(() => {
   if (
     status.value === 'success'
+    && route.query.preview !== 'local'
     && !sacrament.value
   ) {
     throw createError({
@@ -321,5 +322,6 @@ useSeoMeta({
         Informasi pelayanan tidak dapat dimuat.
       </p>
     </div>
+    <section v-else-if="status === 'success'" class="mx-auto max-w-7xl px-5 py-20 text-stone-600">Konten tidak ditemukan atau belum terbit di pratinjau lokal.</section>
   </main>
 </template>

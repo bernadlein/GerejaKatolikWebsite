@@ -4,8 +4,22 @@ import type { ContentPayload } from '#shared/domain/cms/types'
 import {fromLocalDateTime,toLocalDateTime,newRepeatItem} from '~/application/cms/formModel'
 const props=defineProps<{field:FieldConfig;modelValue:unknown;editing?:boolean;upload:(file:File)=>Promise<string>}>()
 const emit=defineEmits<{ 'update:modelValue':[value:unknown] }>()
+import {isLocalMediaReference} from '#shared/domain/cms/media'
+import {getLocalRepository} from '~/infrastructure/cms/localClient'
 const inputId=useId()
 const textValue=computed(()=>typeof props.modelValue==='string'?props.modelValue:'')
+const localFile=computed(()=>isLocalMediaReference(textValue.value))
+const resolved=ref('')
+const filename=ref('')
+watch(textValue,async(value,_,onCleanup)=>{
+  resolved.value='';filename.value=''
+  if(!isLocalMediaReference(value)){resolved.value=value;return}
+  if(!import.meta.client)return
+  let active=true
+  onCleanup(()=>{active=false})
+  try{const repo=getLocalRepository();const file=await repo.getMedia(value);const url=await repo.resolveMedia(value);if(active){filename.value=file?.name||'File tidak ditemukan';resolved.value=url}}
+  catch{if(active)filename.value='File tidak dapat dibuka'}
+},{immediate:true})
 const values=computed(()=>Array.isArray(props.modelValue)?props.modelValue:[])
 const groupValue=computed(()=>props.modelValue && typeof props.modelValue==='object' && !Array.isArray(props.modelValue)?props.modelValue as ContentPayload:{})
 const loading=ref(false)
@@ -49,10 +63,12 @@ async function fileChange(event:Event){
     <textarea v-else-if="field.type==='lines'" :id="inputId" :value="values.join('\n')" rows="4" class="cms-input resize-y" @input="set(($event.target as HTMLTextAreaElement).value.split('\n'))"/>
     <select v-else-if="field.type==='select'" :id="inputId" :value="textValue" :required="field.required" :disabled="editing&&field.immutable" class="cms-input" @change="input"><option value="" disabled>Pilih...</option><option v-for="option in field.options" :key="option.value" :value="option.value">{{ option.label }}</option></select>
     <div v-else-if="field.type==='upload'" class="space-y-2">
-      <input :id="inputId" :value="textValue" type="url" :required="field.required" placeholder="https://..." class="cms-input" @input="input">
+      <div v-if="localFile" class="flex flex-wrap items-center gap-3 rounded-lg bg-church-50 p-3 text-sm"><span class="min-w-0 flex-1 break-all">{{ filename || 'Memuat file...' }}</span><button type="button" class="font-semibold text-red-700" @click="set('')">Lepas file</button></div>
+      <input v-else :id="inputId" :value="textValue" type="url" :required="field.required" placeholder="https://..." class="cms-input" @input="input">
       <input type="file" :aria-label="'Unggah '+field.label" :accept="field.accept" :disabled="loading" class="block max-w-full text-xs file:mr-2 file:rounded-lg file:border-0 file:bg-church-100 file:px-3 file:py-2 file:font-semibold file:text-church-900" @change="fileChange">
       <p v-if="loading" class="text-xs text-stone-500">Mengunggah...</p><p v-if="uploadError" class="text-xs text-red-700" role="alert">{{ uploadError }}</p>
-      <img v-if="textValue&&field.accept?.startsWith('image/')" :src="textValue" alt="Pratinjau foto" class="max-h-36 max-w-full rounded-lg object-contain" loading="lazy" referrerpolicy="no-referrer">
+      <img v-if="resolved&&field.accept?.startsWith('image/')" :src="resolved" alt="Pratinjau foto" class="max-h-36 max-w-full rounded-lg object-contain" loading="lazy" referrerpolicy="no-referrer">
+      <a v-else-if="resolved" :href="resolved" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-church-700 underline">Buka file</a>
     </div>
     <input v-else-if="field.type==='datetime'" :id="inputId" type="datetime-local" :value="toLocalDateTime(modelValue)" :required="field.required" class="cms-input" @input="set(fromLocalDateTime(($event.target as HTMLInputElement).value))">
     <input v-else :id="inputId" :type="field.type||'text'" :value="textValue" :required="field.required" :readonly="editing&&field.immutable" class="cms-input" @input="input">

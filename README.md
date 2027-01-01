@@ -31,4 +31,4 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for priorities and data requirements.
 
 ## Admin / Supabase CMS
 
-Open `/admin`. For setup, database migrations, initial administrator and Vercel environment variables see [docs/CMS_SETUP.md](docs/CMS_SETUP.md). The public site remains available without Supabase configuration, while admin stays locked until configuration is present.
+Open `/admin`. For setup, database migrations, initial administrator and Vercel environment variables see [docs/CMS_SETUP.md](docs/CMS_SETUP.md). Without Supabase configuration, the admin opens a browser-local IndexedDB workspace with CRUD, media uploads and a private local preview. Public content remains unchanged. Configure Supabase for authenticated, shared publishing.
